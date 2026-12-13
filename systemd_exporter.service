@@ -1,0 +1,14 @@
+[Unit]
+Description=Prometheus systemd exporter
+Documentation=https://github.com/prometheus-community/systemd_exporter
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=systemd_exporter
+Group=systemd_exporter
+ExecStart=/usr/local/bin/systemd_exporter --web.listen-address=:9558
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
